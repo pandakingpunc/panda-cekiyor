@@ -116,5 +116,4 @@ node build.mjs
 
 ## Lisans
 
-- **Kod:** **MIT License** ([`LICENSE`](LICENSE)). Telif: Mustafa Karatüm (2026).
-- **Model ağırlıkları ve prosedürel veri seti:** **CC BY-NC-SA 4.0** (`model/panda-cekiyor-20000.pt`, `web/weights/`, `index.html` içindeki gömülü ağırlıklar ve `dataset.py` ile üretilen veri seti).
+**MIT License** ([`LICENSE`](LICENSE)). Kod, eğitilmiş model ağırlıkları (`model/panda-cekiyor-20000.pt`, `web/weights/`, `index.html` içindeki gömülü ağırlıklar) ve `dataset.py` ile üretilen prosedürel veri seti dahil tamamı MIT lisansıyla yayınlanmıştır. Telif: Mustafa Karatüm (2026).

@@ -2,8 +2,8 @@
 
 Tüm sahneler normalize [0, 1] koordinatlarda, yumuşak kenarlı SDF/primitiflerle
 PyTorch üzerinde toplu (batch) olarak çizilir. Gerçek kamera görüntüsü değildir;
-sıfırdan video difüzyonu eğitmek için bol çeşitlilikli, lisanssız (CC BY-NC-SA 4.0
-olarak yayınlanacak kendi üretimimiz) mini klipler üretir.
+sıfırdan video difüzyonu eğitmek için bol çeşitlilikli, MIT lisanslı kendi
+üretimimiz mini klipler üretir.
 
     python dataset.py --n 10000 --F 12 --H 24 --out data/clips.pt --preview docs/veri-ornek.png
 """
