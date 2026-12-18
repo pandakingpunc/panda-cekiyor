@@ -1,0 +1,113 @@
+:root {
+  --bg: #06080a;
+  --ink: #eef2e6;
+  --ink2: rgba(238, 242, 230, .72);
+  --ink3: rgba(238, 242, 230, .46);
+  --bamboo: #9be36a;
+  --bamboo-d: #5fae3a;
+  --coral: #ff8a7a;
+  --rec: #ff5a52;
+  --line: rgba(155, 227, 106, .16);
+  --glass: rgba(20, 24, 17, .74);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font: 400 16px/1.45 var(--sans);
+  background: radial-gradient(120% 80% at 50% 0%, #102010 0%, var(--bg) 65%);
+}
+#app { max-width: 980px; margin: 0 auto; padding: 18px 14px 40px; display: grid; gap: 14px; }
+header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo { width: 68px; height: 62px; flex: none; filter: drop-shadow(0 4px 14px rgba(155, 227, 106, .25)); }
+.baslik { flex: 1 1 260px; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -.5px; }
+h1::after { content: " • REC"; font: 700 11px var(--mono); color: var(--rec); vertical-align: super; letter-spacing: .4px; }
+.baslik p { margin: 2px 0 0; color: var(--ink2); font-size: 14px; }
+.rozetler { display: flex; gap: 6px; flex-wrap: wrap; }
+.rozet { font: 500 12px var(--mono); padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink2); background: rgba(155, 227, 106, .05); }
+.rozet:empty { display: none; }
+.panel { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.panel h2 { margin: 0 0 12px; font-size: 17px; }
+.panel.kucuk p { color: var(--ink2); margin: 0 0 8px; font-size: 14px; }
+.panel.kucuk a { color: var(--bamboo); }
+#siniflar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.sinif {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .03);
+  color: var(--ink); font: 500 14px var(--sans); cursor: pointer;
+  transition: transform .12s, background .12s, border-color .12s;
+}
+.sinif span { font-size: 26px; line-height: 1.1; }
+.sinif:hover { transform: translateY(-2px); background: rgba(155, 227, 106, .08); }
+.sinif[aria-checked="true"] { border-color: var(--bamboo); background: rgba(155, 227, 106, .16); box-shadow: 0 0 0 1px var(--bamboo) inset; }
+.ayarlar { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 14px 0; align-items: flex-start; }
+.ayarlar label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink2); }
+.ayarlar select { background: #11160f; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 14px; }
+.kaydir { min-width: 210px; flex: 1 1 210px; max-width: 290px; }
+.kaydir small { color: var(--ink3); font-size: 11px; }
+input[type=range] { accent-color: var(--bamboo); width: 100%; }
+button.buyuk {
+  width: 100%; padding: 13px; border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, var(--bamboo), var(--bamboo-d)); color: #0b1408; font: 700 17px var(--sans);
+}
+button.buyuk:disabled { opacity: .55; cursor: wait; }
+button.buyuk.dur { background: linear-gradient(180deg, #ffb0a5, var(--coral)); }
+.tuvalUst { display: flex; align-items: center; gap: 10px; }
+.tuvalUst h2 { margin: 0; flex: 1; }
+.rec {
+  display: inline-flex; align-items: center; gap: 5px; font: 700 11px var(--mono);
+  padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(255, 90, 82, .25);
+  color: var(--ink3); background: rgba(255, 90, 82, .06); opacity: .5;
+}
+.rec i { width: 7px; height: 7px; border-radius: 50%; background: var(--rec); }
+.rec.aktif { opacity: 1; color: #ffb4b0; border-color: var(--rec); background: rgba(255, 90, 82, .16); }
+.rec.aktif i { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { opacity: .15; } }
+#ilerleme { width: 160px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+#ilerleme div { height: 100%; width: 0; background: var(--bamboo); transition: width .15s; }
+.yorum { color: var(--ink2); min-height: 1.4em; margin: 8px 0 12px; font-style: italic; }
+#grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(var(--kolon, 1), minmax(0, 1fr));
+  max-width: var(--maxw, 420px); margin: 0 auto;
+}
+.kart { background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.kart canvas.ana { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges; background: #080a08; }
+.serit {
+  display: grid; grid-template-columns: repeat(var(--kare, 12), minmax(0, 1fr)); gap: 2px;
+  padding: 5px; background: #0b0e0b; border-top: 1px solid var(--line);
+}
+.serit canvas {
+  display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges;
+  border-radius: 3px; border: 1px solid transparent; cursor: pointer; opacity: .72;
+}
+.serit canvas.aktif { border-color: var(--bamboo); opacity: 1; box-shadow: 0 0 0 1px var(--bamboo); }
+.kart .alt {
+  display: flex; align-items: center; gap: 6px; padding: 7px 9px;
+  font-size: 12px; color: var(--ink2); background: rgba(0, 0, 0, .65); border-top: 1px solid rgba(155, 227, 106, .08);
+}
+.kart .alt .durum { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kart .alt .sayac { font: 500 11px var(--mono); color: var(--ink3); }
+.kart button {
+  background: none; border: 1px solid var(--line); color: var(--ink2); border-radius: 6px;
+  font-size: 11px; padding: 3px 7px; cursor: pointer; white-space: nowrap;
+}
+.kart button:hover:not(:disabled) { color: var(--ink); border-color: var(--bamboo); }
+.kart button:disabled { opacity: .4; cursor: default; }
+.kart button.birincil { border-color: rgba(155, 227, 106, .45); color: var(--bamboo); }
+.ipucu { color: var(--ink3); font-size: 12px; margin: 12px 0 0; text-align: center; }
+.teknik { font: 12px var(--mono); color: var(--ink3) !important; }
+footer { text-align: center; color: var(--ink3); font-size: 12px; }
+footer a { color: var(--bamboo); }
+@media (max-width: 560px) {
+  h1 { font-size: 24px; }
+  .logo { width: 52px; height: 48px; }
+  #siniflar { gap: 6px; }
+  .sinif { font-size: 11px; padding: 7px 2px 5px; }
+  .sinif span { font-size: 21px; }
+  #ilerleme { width: 90px; }
+  #grid { grid-template-columns: 1fr; }
+}
